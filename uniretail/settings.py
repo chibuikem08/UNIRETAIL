@@ -15,6 +15,8 @@ ALLOWED_HOSTS = ['*']
 CSRF_TRUSTED_ORIGINS = [
     'https://uniretail-production.up.railway.app',
     "https://onrender.com",
+    'https://*.ngrok-free.app',
+    'https://*.ngrok-free.dev',
 ]
 
 
