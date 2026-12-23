@@ -16,11 +16,11 @@ class Shop(models.Model):
     vendor      = models.OneToOneField(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
-        related_name='shop'
+        related_name='shop' 
     )
     name        = models.CharField(max_length=120)
     slug        = models.SlugField(max_length=140, unique=True, blank=True)
-    category    = models.CharField(max_length=20, choices=ShopCategory.choices, default=ShopCategory.FOOD)
+    shop_category    = models.CharField(max_length=20, choices=ShopCategory.choices, default=ShopCategory.FOOD)
     description = models.TextField(blank=True)
     logo        = models.ImageField(upload_to='shop_logos/', blank=True, null=True)
     is_open     = models.BooleanField(default=True)
@@ -60,7 +60,7 @@ class Product(models.Model):
     shop         = models.ForeignKey(Shop, on_delete=models.CASCADE, related_name='products')
     name         = models.CharField(max_length=120)
     slug         = models.SlugField(max_length=140, blank=True)
-    category     = models.CharField(max_length=20, choices=ProductCategory.choices, default=ProductCategory.OTHER)
+    product_category = models.CharField(max_length=20, choices=ProductCategory.choices, default=ProductCategory.OTHER)
     description  = models.TextField(blank=True)
     price        = models.DecimalField(max_digits=10, decimal_places=2)
     image        = models.ImageField(upload_to='products/', blank=True, null=True)

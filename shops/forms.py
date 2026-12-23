@@ -5,7 +5,7 @@ from .models import Shop, Product
 class ShopForm(forms.ModelForm):
     class Meta:
         model  = Shop
-        fields = ['name', 'category', 'description', 'logo', 'is_open']
+        fields = ['name', 'shop_category', 'description', 'logo', 'is_open']
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -20,7 +20,7 @@ class ShopForm(forms.ModelForm):
 class ProductForm(forms.ModelForm):
     class Meta:
         model  = Product
-        fields = ['name', 'category', 'description', 'price', 'image', 'stock', 'is_available']
+        fields = ['name', 'product_category', 'description', 'price', 'image', 'stock', 'is_available']
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

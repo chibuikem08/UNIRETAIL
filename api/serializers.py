@@ -49,7 +49,7 @@ class ShopSerializer(serializers.ModelSerializer):
 
     class Meta:
         model  = Shop
-        fields = ['id', 'name', 'slug', 'category', 'description',
+        fields = ['id', 'name', 'slug', 'shop_category', 'description',
                   'logo', 'is_open', 'vendor_name', 'product_count']
 
 
@@ -62,7 +62,7 @@ class ProductSerializer(serializers.ModelSerializer):
 
     class Meta:
         model  = Product
-        fields = ['id', 'name', 'slug', 'category', 'description',
+        fields = ['id', 'name', 'slug', 'product_category', 'description',
                   'price', 'image', 'stock', 'is_available',
                   'shop_name', 'shop_id', 'in_stock']
 
@@ -71,7 +71,7 @@ class ProductWriteSerializer(serializers.ModelSerializer):
     """Used by vendors when creating / updating a product."""
     class Meta:
         model  = Product
-        fields = ['name', 'category', 'description', 'price',
+        fields = ['name', 'product_category', 'description', 'price',
                   'image', 'stock', 'is_available']
 
 
@@ -106,11 +106,12 @@ class CartSerializer(serializers.ModelSerializer):
 
 class OrderItemSerializer(serializers.ModelSerializer):
     product_name = serializers.CharField(source='product.name', read_only=True)
+    shop_name    = serializers.CharField(source='product.shop.name', read_only=True)
     subtotal     = serializers.DecimalField(max_digits=10, decimal_places=2, read_only=True)
 
     class Meta:
         model  = OrderItem
-        fields = ['id', 'product', 'product_name', 'quantity',
+        fields = ['id', 'product', 'product_name', 'shop_name', 'quantity',
                   'unit_price', 'subtotal']
 
 

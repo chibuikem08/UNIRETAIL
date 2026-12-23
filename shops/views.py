@@ -13,14 +13,14 @@ def home(request):
     shops = Shop.objects.filter(is_open=True).select_related('vendor')
 
     query    = request.GET.get('q', '')
-    category = request.GET.get('category', '')
+    category = request.GET.get('shop_category', '')
 
     if query:
         shops = shops.filter(
             Q(name__icontains=query) | Q(description__icontains=query)
         )
     if category:
-        shops = shops.filter(category=category)
+        shops = shops.filter(shop_category=category)
 
     context = {
         'shops':      shops,
@@ -37,14 +37,14 @@ def shop_detail(request, slug):
     products = shop.products.filter(is_available=True)
 
     query    = request.GET.get('q', '')
-    category = request.GET.get('category', '')
+    category = request.GET.get('shop_category', '')
 
     if query:
         products = products.filter(
             Q(name__icontains=query) | Q(description__icontains=query)
         )
     if category:
-        products = products.filter(category=category)
+        products = products.filter(product_category=category)
 
     from .models import ProductCategory
     context = {
